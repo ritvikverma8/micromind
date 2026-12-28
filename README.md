@@ -202,6 +202,19 @@ Running all three algorithms on the same maze and comparing the Stats Panel reve
 
 ---
 
+## Benchmark
+
+`scripts/benchmark.mjs` trains the Q-Learning agent on random mazes and reports how often its final path reaches the goal. It needs Node.js 22.18 or newer.
+
+```bash
+npm run benchmark                # 200 mazes at 20×20, about 20 seconds
+npm run benchmark -- 20 1200 1   # grid size, number of mazes, random seed; about 2 minutes
+```
+
+On 1,200 random 20×20 mazes (seed 1), the agent solved **94.9%** after 100 training episodes per maze. The same arguments always give the same result. Larger grids take much longer to train and are solved less reliably.
+
+---
+
 ## Implementation Notes
 
 ### Sub-stepping Engine
